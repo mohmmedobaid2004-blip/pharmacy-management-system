@@ -1,0 +1,21 @@
+### 1. إضافة دواء جديد للمخزون (البنادول مثلاً)
+POST http://localhost:8081/api/medicines
+Content-Type: application/json
+
+{
+  "name": "Panadol Extra",
+  "price": 12.5,
+  "stock": 50
+}
+
+### 2. جلب قائمة الأدوية للتأكد من حفظه في قاعدة البيانات
+GET http://localhost:8081/api/medicines
+
+### 3. إنشاء فاتورة مبيعات جديدة (شراء قطعتين من الدواء رقم 1)
+POST http://localhost:8082/api/sales
+Content-Type: application/json
+
+{
+  "medicineId": 1,
+  "quantity": 2
+}

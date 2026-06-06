@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  inventory-service:
+    build:
+      context: ./inventory-service
+    ports:
+      - "8081:8081"
+    networks:
+      - pharmacy-network
+
+  sales-service:
+    build:
+      context: ./sales-service
+    ports:
+      - "8082:8082"
+    depends_on:
+      - inventory-service
+    networks:
+      - pharmacy-network
+
+networks:
+  pharmacy-network:
+    driver: bridge
